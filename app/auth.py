@@ -1,5 +1,5 @@
 # app/auth.py
-from flask import Blueprint, request, redirect, url_for, render_template, flash, session
+from flask import Blueprint, request, redirect, url_for, render_template, flash, session, current_app
 from flask_login import login_user, logout_user, current_user
 from .models import User
 from . import db
@@ -103,6 +103,8 @@ def verify_password_reset_token(token, expiration=None):
         return None
     return User.query.get(user_id)
 
+
+
 # Request reset (send email)
 @bp.route('/reset_password_request', methods=['GET', 'POST'])
 def reset_password_request():
@@ -114,6 +116,16 @@ def reset_password_request():
         flash('若該 Email 已註冊，系統會發送重設密碼信至該信箱。請檢查您的收件匣。', 'info')
         if user:
             token = generate_password_reset_token(user.id)
+
+            frontend = current_app.config.get('FRONTEND_URL')
+            
+            if frontend:
+                # 生產環境 (Render)：手動拼接網址
+                # rstrip('/') 是為了避免變成 https://...com//auth (雙斜線)
+                reset_url = frontend.rstrip('/') + url_for('auth.reset_password', token=token)
+            else:
+                # 開發環境 (Localhost)：維持原樣
+                reset_url = url_for('auth.reset_password', token=token, _external=True)
             # build external url
             reset_url = url_for('auth.reset_password', token=token, _external=True)
             # send email
