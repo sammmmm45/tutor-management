@@ -1,0 +1,43 @@
+<!-- app/templates/profile_edit.html -->
+{% extends "base.html" %}
+{% block title %}編輯個人資料 - 家教管理系統{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2>編輯個人資料</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, msg in messages %}
+      <div class="alert alert-{{ 'success' if category=='success' else 'info' }}" role="alert">
+        {{ msg }}
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+      {{ form.name.label(class="form-label") }}
+      {{ form.name(class="form-control") }}
+      {% for err in form.name.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email（不可修改）</label>
+      <input class="form-control" value="{{ user.email }}" disabled>
+    </div>
+
+    <div class="mb-3">
+      {{ form.phone.label(class="form-label") }}
+      {{ form.phone(class="form-control") }}
+      {% for err in form.phone.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+    <a href="{{ url_for('main.profile') }}" class="btn btn-secondary ms-2">取消</a>
+  </form>
+</div>
+{% endblock %}

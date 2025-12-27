@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}首頁 - 家教管理系統{% endblock %}
+
+{% block content %}
+  <div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-3">
+      <h1 class="display-6">歡迎使用家教管理系統</h1>
+      <p class="col-md-8 fs-5">這是一個開發中的範例首頁。可透過上方導覽連到課程、簽到與帳單頁面。</p>
+      
+      {% if current_user.is_authenticated %}
+          <div class="alert alert-success">
+              👋 歡迎回來，<strong>{{ current_user.name or current_user.email }}</strong>！
+          </div>
+      {% else %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}" role="button">立即登入</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <h4>近期課程</h4>
+      <ul class="list-group">
+        <li class="list-group-item">2025-01-02 10:00 - 學生A（老師甲）</li>
+        <li class="list-group-item">2025-01-03 14:00 - 學生B（老師乙）</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h4>快速動作</h4>
+      <div class="list-group">
+        <a href="/checkin" class="list-group-item list-group-item-action">簽到（QR / 手動）</a>
+        <a href="/billing" class="list-group-item list-group-item-action">檢視帳單</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

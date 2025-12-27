@@ -1,0 +1,9 @@
+Flask>=2.1
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Login
+Flask-WTF
+python-dotenv
+psycopg2-binary  # 若使用 PostgreSQL，開發小量可改為 sqlite 不需此套件
+qrcode            # 未來用於簽到 QR code
+Pillow            # qrcode 配合影像處理

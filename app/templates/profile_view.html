@@ -1,0 +1,31 @@
+<!-- app/templates/profile_view.html -->
+{% extends "base.html" %}
+{% block title %}個人資料 - 家教管理系統{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2>個人資料</h2>
+  <div class="card mb-3">
+    <div class="card-body">
+      <dl class="row">
+        <dt class="col-sm-3">姓名</dt>
+        <dd class="col-sm-9">{{ user.name or '未填寫' }}</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">{{ user.email }}</dd>
+
+        <dt class="col-sm-3">身分</dt>
+        <dd class="col-sm-9">{{ user.role_name }}</dd>
+
+        <dt class="col-sm-3">電話</dt>
+        <dd class="col-sm-9">{{ user.phone or '未填寫' }}</dd>
+
+        <dt class="col-sm-3">註冊時間</dt>
+        <dd class="col-sm-9">{{ user.created_at.strftime('%Y-%m-%d %H:%M:%S') if user.created_at else '' }}</dd>
+      </dl>
+
+      <a href="{{ url_for('main.profile_edit') }}" class="btn btn-primary">編輯個人資料</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
